@@ -27,7 +27,7 @@ Coleção de programas desenvolvidos durante meus estudos iniciais de programaç
 | [Soma de dois números](SomaDoisNumeros.java) | Entrada de dados e operações aritméticas. |
 | [Tabuada](TabuadaFor.java) | Estrutura de repetição `for`. |
 | [Olá, Java](olamundo.java) | Saída de dados e variáveis. |
-| [Temperatura](Temperatura.java) | Conversão de Fahrenheit para Celsius; requer correção de um import. |
+| [Temperatura](Temperatura.java) | Conversão de Fahrenheit para Celsius. |
 | [Conversor de temperatura](ConversorTemperatura.java) | Classe inicial ainda sem implementação. |
 
 ## Como executar
@@ -43,12 +43,22 @@ java -cp out teste.Calculadora
 
 Os arquivos utilizam o pacote `teste`. A opção `-d out` organiza as classes compiladas na pasta de saída. Para executar outro exercício, substitua o nome do arquivo e da classe no exemplo.
 
+## Exemplo: conversão de temperatura
+
+```bash
+javac -encoding UTF-8 -d out Temperatura.java
+java -cp out teste.Temperatura
+```
+
+Valores de referência: 32 °F = 0 °C, 212 °F = 100 °C e -40 °F = -40 °C.
+
 ## Organização e evolução
 
-O código original é mantido como registro do aprendizado. Algumas classes compiladas (`.class`) fazem parte do histórico. A classe `Temperatura` contém um import inválido e o arquivo `ConversorTemperatura` é um esqueleto sem método principal; por isso, compile os exercícios individualmente.
+O código original é mantido como registro do aprendizado. Algumas classes compiladas (`.class`) fazem parte do histórico. O import inválido em `Temperatura` foi corrigido. O arquivo `ConversorTemperatura` ainda é um esqueleto sem método principal; compile e execute as classes com método principal individualmente.
 
 - [ ] Revisar e padronizar os códigos.
-- [ ] Corrigir o conversor de temperatura.
+- [x] Corrigir o import inválido em `Temperatura`.
+- [ ] Implementar a classe `ConversorTemperatura`.
 - [ ] Organizar os fontes em uma estrutura de pacotes.
 - [ ] Adicionar validações e testes automatizados.
 

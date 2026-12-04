@@ -2,8 +2,6 @@ package teste;
 
 import java.util.Scanner;
 
-import util.java.scanner;
-
 public class Temperatura {
 	public static void main(String[]args) {
 		Scanner scanner = new Scanner(System.in);
