@@ -54,6 +54,8 @@ Valores de referência: 32 °F = 0 °C, 212 °F = 100 °C e -40 °F = -40 °C.
 
 ## Organização e evolução
 
+O arquivo `.gitignore` evita incluir novos arquivos `.class` e a pasta `out/` em commits. Os binários já versionados foram preservados.
+
 O código original é mantido como registro do aprendizado. Algumas classes compiladas (`.class`) fazem parte do histórico. O import inválido em `Temperatura` foi corrigido. O arquivo `ConversorTemperatura` ainda é um esqueleto sem método principal; compile e execute as classes com método principal individualmente.
 
 - [ ] Revisar e padronizar os códigos.
