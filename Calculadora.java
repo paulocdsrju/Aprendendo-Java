@@ -3,88 +3,61 @@ package teste;
 import java.util.Scanner;
 
 public class Calculadora {
-	public static void main(String[] args) {
-		Scanner scanner = new Scanner(System.in);
-		
-		System.out.println("Bem-Vindo á Calculadora");
-		System.out.println("Digite o primeiro número: ");
-		double num1 = scanner.nextDouble();
-		
-		System.out.println("Digite o segundo número: ");
-		double num2 = scanner.nextDouble();
-		
-		System.out.println("Escolha a operação (+, -, *, /): ");
-		char operacao = scanner.next().charAt(0);
-		
-		double resultado;
-		
-		switch (operacao) {
-		case '+':
-			resultado = num1 + num2;
-			System.out.println("Resultado: " + resultado);
-			break;
-		case '-' :
-			resultado = num1 - num2;
-			System.out.println("Resultado: " + resultado);
-			break;
-		case '*':
-			resultado = num1 * num2;
-			System.out.println("Resultado: " + resultado);
-			break;
-		case '/':
-			if (num2 != 0) {
-				resultado = num1 / num2;
-				System.out.println("Resultado: " + resultado);
-			} else {
-				System.out.println("Erro: Divisao por zero!");
-			}
-			break;
-			
-			default:
-				System.out.println("Operação Invalida!");
-				break;
-				
-		}
-		scanner.close();
-		}
-	}
+    public static void main(String[] args) {
+        try (Scanner scanner = new Scanner(System.in)) {
+            System.out.println("Bem-vindo à calculadora");
+            System.out.println("Digite o primeiro número: ");
+            double primeiro = lerNumero(scanner);
+            System.out.println("Digite o segundo número: ");
+            double segundo = lerNumero(scanner);
 
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+            System.out.println("Escolha a operação (+, -, *, /): ");
+            if (!scanner.hasNext()) {
+                System.out.println("Erro: informe uma operação.");
+                return;
+            }
+
+            double resultado;
+            switch (scanner.next()) {
+                case "+":
+                    resultado = primeiro + segundo;
+                    break;
+                case "-":
+                    resultado = primeiro - segundo;
+                    break;
+                case "*":
+                    resultado = primeiro * segundo;
+                    break;
+                case "/":
+                    if (segundo == 0) {
+                        System.out.println("Erro: divisão por zero.");
+                        return;
+                    }
+                    resultado = primeiro / segundo;
+                    break;
+                default:
+                    System.out.println("Erro: operação inválida.");
+                    return;
+            }
+
+            if (Double.isFinite(resultado)) {
+                System.out.println("Resultado: " + resultado);
+            } else {
+                System.out.println("Erro: resultado fora do intervalo numérico.");
+            }
+        } catch (IllegalArgumentException e) {
+            System.out.println("Erro: " + e.getMessage());
+        }
+    }
+
+    private static double lerNumero(Scanner scanner) {
+        if (!scanner.hasNextDouble()) {
+            throw new IllegalArgumentException("informe um número válido.");
+        }
+        double numero = scanner.nextDouble();
+        if (!Double.isFinite(numero)) {
+            throw new IllegalArgumentException("informe um número finito.");
+        }
+        return numero;
+    }
+}
