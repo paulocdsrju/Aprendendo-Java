@@ -52,6 +52,15 @@ java -cp out teste.Temperatura
 
 Valores de referência: 32 °F = 0 °C, 212 °F = 100 °C e -40 °F = -40 °C.
 
+## Testes do jogo de adivinhação
+
+```bash
+javac -encoding UTF-8 -d out JogoAdivinhacao.java TesteJogoAdivinhacao.java
+java -cp out teste.TesteJogoAdivinhacao
+```
+
+Os testes usam alvos fixos para verificar as dicas, a contagem de tentativas, os limites e o encerramento sem acerto.
+
 ## Organização e evolução
 
 O arquivo `.gitignore` evita incluir novos arquivos `.class` e a pasta `out/` em commits. Os binários já versionados foram preservados.
