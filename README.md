@@ -61,6 +61,15 @@ java -cp out teste.TesteJogoAdivinhacao
 
 Os testes usam alvos fixos para verificar as dicas, a contagem de tentativas, os limites e o encerramento sem acerto.
 
+## Testes do verificador de números primos
+
+```bash
+javac -encoding UTF-8 -d out NumeroPrimo.java TesteNumeroPrimo.java
+java -cp out teste.TesteNumeroPrimo
+```
+
+Os testes incluem 1, o menor primo, um quadrado perfeito, os limites do tipo inteiro e uma entrada vazia.
+
 ## Organização e evolução
 
 O arquivo `.gitignore` evita incluir novos arquivos `.class` e a pasta `out/` em commits. Os binários já versionados foram preservados.
